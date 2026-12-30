@@ -1,19 +1,19 @@
 #include <Servo.h>
 
 Servo servoGiro;
-Servo servoRotacao;
+Servo servoAltura; // Estava servoRotacao
 
 void setup() {
-    Serial.begin(115200);
-    ServoGiro.attach(9);
-    servoAltura.attach(10);
-    servoGiro.write(0); //Posicao inicial
-    servoAltura.write(90); //Posicao inicial
+  Serial.begin(115200);
+  servoGiro.attach(9);    // s minúsculo
+  servoAltura.attach(10);
+  servoGiro.write(0);     // Posicao inicial
+  servoAltura.write(90);  // Posicao inicial
 }
 
 void loop() {
-    if (Serial.available() > 0) //Checar o byte novo do controlador
-    String comando = Serial.readStringUntil('\n'); //
+  if (Serial.available() > 0) { // Faltava abrir essa chave {
+    String comando = Serial.readStringUntil('\n');
     comando.trim(); // limpar espacos vazios
 
     if (comando.startsWith("G:")) { // ver se inicia com G, se sim, GIRO

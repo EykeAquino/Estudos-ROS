@@ -7,7 +7,7 @@ class controlador(Node): #CLASSE CONTROLADOR (NODE)
     def __init__(self):
         super().__init__('controlador')
 
-        self.ser = serial.Serial('/dev/ttyACM0', 115200, timeout=1) # Abre a conexão USB com o Arduino (troque '/dev/ttyACM0' se a porta for outra, ex: '/dev/ttyUSB0')
+        self.ser = serial.Serial('/dev/pts/3', 115200, timeout=1) # Abre a conexão USB com o Arduino (troque '/dev/ttyACM0' se a porta for outra, ex: '/dev/ttyUSB0')
         self.sub_rotacao = self.create_subscription( ### subscriber que vai ficar 'ouvindo' o /rotacao 
         Int32, '/rotacao', self.callback_giro, 10 ### tamanho definido em 10
         ) 
